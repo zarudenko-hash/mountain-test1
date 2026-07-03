@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Горный оператор">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1a3a2f">
+    <meta name="description" content="Тестирование для волонтеров Горного оператора">
+    <title>Горный оператор — Тест</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { font-size: 16px; height: 100%; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a3a2f 0%, #2d5a4a 50%, #1e3d2f 100%);
+            min-height: 100vh;
+            min-height: 100dvh;
+            min-height: -webkit-fill-available;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 12px;
+            padding-top: max(12px, env(safe-area-inset-top));
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+            padding-left: max(12px, env(safe-area-inset-left));
+            padding-right: max(12px, env(safe-area-inset-right));
+            color: #e8f5e9;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -webkit-overflow-scrolling: touch;
+        }
+        .container {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            max-width: 100%;
+            width: 100%;
+            padding: 20px 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .container {
+                max-width: 700px;
+                padding: 40px;
+                border-radius: 20px;
+            }
+            body { align-items: center; padding: 20px; }
+        }
+        h1 {
+            text-align: center;
+            font-size: 1.4em;
+            margin-bottom: 4px;
+            color: #a5d6a7;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.3;
+        }
+        @media (min-width: 768px) {
+            h1 { font-size: 1.8em; margin-bottom: 5px; }
+        }
+        .subtitle {
+            text-align: center;
+            color: #81c784;
+            font-size: 0.85em;
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+        @media (min-width: 768px) {
+            .subtitle { font-size: 0.95em; margin-bottom: 25px; }
+        }
+        .attempt-badge {
+            display: inline-block;
+            background: rgba(255,193,7,0.15);
+            border: 1px solid rgba(255,193,7,0.4);
+            color: #ffd54f;
+            padding: 5px 12px;
+            border-radius: 16px;
+            font-size: 0.8em;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .attempt-badge.ultimate {
+            background: rgba(102,187,106,0.2);
+            border-color: #66bb6a;
+            color: #a5d6a7;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .progress-bar { margin-bottom: 30px; }
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #66bb6a, #a5d6a7);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+        .question-counter {
+            text-align: center;
+            color: #81c784;
+            font-size: 0.85em;
+            margin-bottom: 12px;
+        }
+        .question {
+            font-size: 1.05em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            color: #fff;
+            word-wrap: break-word;
+        }
+        @media (min-width: 768px) {
+            .question { font-size: 1.15em; margin-bottom: 25px; }
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        @media (min-width: 768px) {
+            .options { gap: 12px; }
+        }
+        .option {
+            background: rgba(255,255,255,0.06);
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 14px 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.92em;
+            color: #e8f5e9;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            min-height: 52px;
+            touch-action: manipulation;
+        }
+        .option:active {
+            transform: scale(0.98);
+            background: rgba(255,255,255,0.1);
+        }
+        @media (min-width: 768px) {
+            .option {
+                padding: 16px 20px;
+                font-size: 0.95em;
+                min-height: auto;
+            }
+            .option:hover {
+                background: rgba(255,255,255,0.12);
+                border-color: rgba(255,255,255,0.25);
+                transform: translateX(5px);
+            }
+        }
+        .option.selected {
+            background: rgba(102,187,106,0.2);
+            border-color: #66bb6a;
+        }
+        .option.correct {
+            background: rgba(76,175,80,0.25);
+            border-color: #4caf50;
+        }
+        .option.wrong {
+            background: rgba(239,83,80,0.25);
+            border-color: #ef5350;
+        }
+        .option .radio {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            margin-top: 1px;
+        }
+        .option.selected .radio {
+            border-color: #66bb6a;
+            background: #66bb6a;
+        }
+        .option.correct .radio {
+            border-color: #4caf50;
+            background: #4caf50;
+        }
+        .option.wrong .radio {
+            border-color: #ef5350;
+            background: #ef5350;
+        }
+        .option .radio::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .option.selected .radio::after,
+        .option.correct .radio::after,
+        .option.wrong .radio::after {
+            opacity: 1;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #43a047, #66bb6a);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            touch-action: manipulation;
+            min-height: 52px;
+            position: relative;
+            z-index: 10;
+        }
+        .btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 15px rgba(67,160,71,0.4);
+        }
+        @media (min-width: 768px) {
+            .btn {
+                font-size: 1.1em;
+                margin-top: 25px;
+            }
+            .btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(67,160,71,0.4);
+            }
+        }
+        .btn:disabled {
+            background: rgba(255,255,255,0.1);
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+        .result-screen.active {
+            display: block;
+        }
+        .result-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        @media (min-width: 768px) {
+            .result-icon { font-size: 4em; margin-bottom: 15px; }
+        }
+        .result-title {
+            font-size: 1.4em;
+            margin-bottom: 8px;
+        }
+        @media (min-width: 768px) {
+            .result-title { font-size: 1.8em; margin-bottom: 10px; }
+        }
+        .result-score {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        @media (min-width: 768px) {
+            .result-score { font-size: 3em; margin: 15px 0; }
+        }
+        .result-pass { color: #66bb6a; }
+        .result-fail { color: #ef5350; }
+        .result-details {
+            margin-top: 16px;
+            text-align: left;
+            background: rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 14px;
+            max-height: 50vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        @media (min-width: 768px) {
+            .result-details {
+                margin-top: 20px;
+                padding: 20px;
+                max-height: none;
+            }
+        }
+        .detail-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .detail-item:last-child { border-bottom: none; }
+        .detail-num {
+            background: rgba(255,255,255,0.1);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            flex-shrink: 0;
+        }
+        .detail-text { flex: 1; font-size: 0.85em; min-width: 0; }
+        .detail-status { font-size: 1.1em; flex-shrink: 0; }
+        .pass-badge {
+            display: inline-block;
+            background: rgba(102,187,106,0.2);
+            border: 1px solid #66bb6a;
+            color: #a5d6a7;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+        .fail-badge {
+            display: inline-block;
+            background: rgba(239,83,80,0.2);
+            border: 1px solid #ef5350;
+            color: #ef9a9a;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 8px;
+        }
+        .start-screen { text-align: center; }
+        .start-screen p {
+            color: #a5d6a7;
+            margin: 12px 0;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+        @media (min-width: 768px) {
+            .start-screen p { margin: 15px 0; line-height: 1.6; font-size: 1em; }
+        }
+        .rules {
+            background: rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0;
+            text-align: left;
+        }
+        @media (min-width: 768px) {
+            .rules { padding: 20px; margin: 20px 0; }
+        }
+        .rules li {
+            margin: 6px 0;
+            color: #c8e6c9;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        @media (min-width: 768px) {
+            .rules li { margin: 8px 0; font-size: 1em; }
+        }
+        .history-box {
+            background: rgba(0,0,0,0.15);
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .history-box { padding: 15px; margin: 15px 0; }
+        }
+        .history-box h3 {
+            color: #ffd54f;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85em;
+            gap: 8px;
+        }
+        .history-item:last-child { border-bottom: none; }
+        .history-item .score { font-weight: 600; flex-shrink: 0; }
+        .history-item .score.pass { color: #81c784; }
+        .history-item .score.fail { color: #ef9a9a; }
+        .attempt-info {
+            background: rgba(255,193,7,0.1);
+            border: 1px solid rgba(255,193,7,0.3);
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 0.9em;
+        }
+        @media (min-width: 768px) {
+            .attempt-info { padding: 15px; margin: 15px 0; font-size: 0.95em; }
+        }
+        .attempt-info strong {
+            color: #ffd54f;
+            font-size: 1.1em;
+        }
+        .explanation {
+            margin-top: 6px;
+            padding: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.8em;
+            color: #b2dfdb;
+            line-height: 1.4;
+            border-left: 3px solid #66bb6a;
+        }
+        @media (min-width: 768px) {
+            .explanation { margin-top: 8px; padding: 10px; font-size: 0.85em; line-height: 1.5; }
+        }
+        .form-group {
+            margin: 12px 0;
+            text-align: left;
+        }
+        @media (min-width: 768px) {
+            .form-group { margin: 15px 0; }
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #a5d6a7;
+            font-size: 0.85em;
+        }
+        @media (min-width: 768px) {
+            .form-group label { font-size: 0.9em; }
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 14px;
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            font-size: 1em;
+            outline: none;
+            transition: all 0.3s;
+            min-height: 48px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        .form-group input:focus {
+            border-color: #66bb6a;
+            background: rgba(255,255,255,0.1);
+        }
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+        .user-card {
+            background: rgba(102,187,106,0.15);
+            border: 1px solid rgba(102,187,106,0.3);
+            border-radius: 12px;
+            padding: 10px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95em;
+            color: #a5d6a7;
+        }
+        @media (min-width: 768px) {
+            .user-card { padding: 12px 20px; margin-bottom: 20px; font-size: 1.05em; }
+        }
+        .user-card .name {
+            font-weight: 600;
+            color: #fff;
+        }
+        .hidden { display: none !important; }
+        .login-form-wrapper {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .login-form-wrapper { max-width: 400px; }
+        }
+        .result-user-info {
+            margin-bottom: 12px;
+        }
+        @media (min-width: 768px) {
+            .result-user-info { margin-bottom: 15px; }
+        }
+        .install-hint {
+            background: rgba(102,187,106,0.1);
+            border: 1px dashed rgba(102,187,106,0.4);
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 0.85em;
+            color: #a5d6a7;
+            line-height: 1.5;
+        }
+        .install-hint strong { color: #81c784; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Экран ввода данных -->
+        <div id="loginScreen" class="start-screen">
+            <h1>🏔️ Горный оператор</h1>
+            <div class="subtitle">Занятие 1 — Тестирование</div>
+            <p>Перед началом теста введите ваши данные:</p>
+
+            <div class="login-form-wrapper">
+                <div class="form-group">
+                    <label for="lastName">Фамилия</label>
+                    <input type="text" id="lastName" placeholder="Введите фамилию" autocomplete="family-name" inputmode="text">
+                </div>
+                <div class="form-group">
+                    <label for="firstName">Имя</label>
+                    <input type="text" id="firstName" placeholder="Введите имя" autocomplete="given-name" inputmode="text">
+                </div>
+            </div>
+
+            <button class="btn" id="loginBtn">Продолжить</button>
+
+            <div class="install-hint" id="installHint" style="display:none;">
+                <strong>💡 Установите приложение:</strong><br>
+                <span id="installText"></span>
+            </div>
+        </div>
+
+        <!-- Стартовый экран -->
+        <div id="startScreen" class="start-screen hidden">
+            <h1>🏔️ Горный оператор</h1>
+            <div class="subtitle">Занятие 1 — Тестирование</div>
+
+            <div id="userCard" class="user-card hidden">
+                <span>👤</span>
+                <span>Участник: <span class="name" id="userNameDisplay"></span></span>
+            </div>
+
+            <div id="attemptInfo" class="attempt-info hidden"></div>
+
+            <p>Добро пожаловать на тест для волонтёров горного мероприятия!</p>
+
+            <div class="rules">
+                <ul>
+                    <li>Внимательно прочитайте каждый вопрос</li>
+                    <li>В некоторых вопросах несколько правильных действий — выберите <strong>наиболее правильный</strong> вариант</li>
+                    <li>Проходной балл — <strong>8 из 10 (80%)</strong></li>
+                    <li>Всего вопросов: <strong>10</strong></li>
+                </ul>
+            </div>
+
+            <div id="historyBox" class="history-box hidden">
+                <h3>📊 История попыток</h3>
+                <div id="historyList"></div>
+            </div>
+
+            <button class="btn" id="startBtn">Начать тест</button>
+        </div>
+
+        <!-- Экран вопроса -->
+        <div id="quizScreen" class="hidden">
+            <div style="text-align:center; margin-bottom:8px;">
+                <span id="currentAttemptBadge" class="attempt-badge"></span>
+            </div>
+            <div class="user-card" style="margin-bottom:12px; padding:8px 12px; font-size:0.85em;">
+                <span>👤</span>
+                <span class="name" id="quizUserName"></span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="question-counter" id="questionCounter">Вопрос 1 из 10</div>
+            <div class="question" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <button class="btn" id="nextBtn" disabled>Далее</button>
+        </div>
+
+        <!-- Экран результатов -->
+        <div id="resultScreen" class="result-screen">
+            <div class="result-user-info">
+                <div class="user-card" style="padding:8px 12px; font-size:0.85em;">
+                    <span>👤</span>
+                    <span class="name" id="resultUserName"></span>
+                </div>
+            </div>
+            <div class="result-icon" id="resultIcon"></div>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-score" id="resultScore"></div>
+            <div id="resultBadge"></div>
+            <div id="attemptResult" style="margin-top:12px; font-size:1em;"></div>
+            <div class="result-details" id="resultDetails"></div>
+            <button class="btn" id="restartBtn" style="margin-top: 16px;">Пройти заново</button>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'mountain_operator_test_v3';
+        const PASS_SCORE = 8;
+        const TOTAL_QUESTIONS = 10;
+
+        let userData = { lastName: '', firstName: '' };
+        let current = 0;
+        let answers = [];
+        let testData = loadData();
+
+        const questions = [
+            {
+                q: "Вы работаете на пункте питания. На вашу точку приходит участник, который говорит, что на спуске за перевалом лежит человек и не двигается. Ваши действия в правильной последовательности:
+
+1. Уточнить у участника: где именно, что видно, есть ли другие люди рядом
+2. Записать номер участника, который сообщил о происшествии
+3. Сообщить о ситуации в штаб по рации, указав ориентиры
+4. Побежать на спуск, чтобы помочь
+5. Попросить участника показать на карте, где это",
+                options: [
+                    "1 → 5 → 3 → 4",
+                    "1 → 5 → 2 → 3",
+                    "5 → 1 → 2 → 3",
+                    "1 → 2 → 3 → 5"
+                ],
+                correct: 1,
+                explanation: "Уточнить информацию → Попросить показать на карте → Записать номер участника → Сообщить в штаб. Важно: вы не бежите на спуск, решение принимает штаб."
+            },
+            {
+                q: "На каких дистанциях участник может увидеть Висячий Камень и Спящего Саяна?",
+                options: [
+                    "Только на 10 км (Tushkanchik Sprint)",
+                    "Только на 23 км (Bear Race)",
+                    "Только на 33,8 км (Ergaki Marathon)",
+                    "На всех дистанциях фестиваля"
+                ],
+                correct: 3,
+                explanation: "На каждой дистанции участники проходят мимо этих достопримечательностей — где-то вблизи, где-то на расстоянии."
+            },
+            {
+                q: "Где волонтёрам нужно особенно внимательно следить за запасом воды?",
+                options: [
+                    "На всех пунктах питания",
+                    "Только на ПП «Начало эко-тропы»",
+                    "На ПП «Озеро Художников»",
+                    "На всех удалённых точках"
+                ],
+                correct: 1,
+                explanation: "На всех остальных точках волонтёры берут воду из горных источников. Исключение — ПП «Начало эко-тропы», где вода привозная."
+            },
+            {
+                q: "Волонтёры на старте и финише занимаются:",
+                options: [
+                    "Встречей и приветствием участников, помощью судьям в хронометраже, выдачей воды и медалей финишёрам",
+                    "Проверкой документов и выдачей стартовых пакетов",
+                    "Подготовкой стартовых пакетов перед выдачей",
+                    "Организацией питания для участников на финише"
+                ],
+                correct: 0,
+                explanation: "На старте и финише волонтёры помогают судьям в хронометраже, встречают участников, выдают воду и медали. Проверкой документов занимается секретариат."
+            },
+            {
+                q: "Кто из перечисленных может быть вашим тимлидером?",
+                options: [
+                    "Любой участник фестиваля",
+                    "Волонтёр, который уже работал на фестивале",
+                    "Человек, назначенный организаторами",
+                    "Ваш друг, который тоже волонтёр"
+                ],
+                correct: 2,
+                explanation: "Тимлидер — это официальное назначение, а не просто «опытный волонтёр» или «друг»."
+            },
+            {
+                q: "Участник жалуется, что разметка на трассе не видна, и он сбился с пути. Ваши действия?",
+                options: [
+                    "Сказать участнику, что он ошибся и отправить его обратно",
+                    "Принять жалобу, объяснить, что у всех загружен трек дистанции, и показать направление разметки",
+                    "Сразу связаться со штабом и сообщить о проблеме",
+                    "Попросить его показать трек на телефоне и уточнить, где он находится"
+                ],
+                correct: 1,
+                explanation: "У каждого участника загружен трек. Вы помогаете сориентироваться и направляете дальше, при этом жалобу принимаете и передаёте в штаб."
+            },
+            {
+                q: "Какое правило НЕ относится к принципу Leave No Trace («Не оставляй следов»)?",
+                options: [
+                    "Забирать весь мусор с собой",
+                    "Использовать биоразлагаемое мыло для мытья посуды в озере",
+                    "Не срезать тропы и не расширять их",
+                    "Не разводить костры в неположенных местах"
+                ],
+                correct: 1,
+                explanation: "Даже биоразлагаемое мыло нельзя использовать в водоёмах. Ергаки — особо охраняемая территория. Мыть посуду с любым мылом в озёрах запрещено."
+            },
+            {
+                q: "Вы работаете на пункте питания. Участник выглядит очень уставшим, шатается, но говорит, что хочет продолжать. Что вы делаете?",
+                options: [
+                    "Отпускаете его, потому что он сам решает",
+                    "Предлагаете ему сесть, поесть и выпить воды, говорите: «Отдохни 5 минут, я никуда не спешу»",
+                    "Вызываете медика и не отпускаете участника",
+                    "Говорите ему: «Ты не сможешь, лучше сойди»"
+                ],
+                correct: 1,
+                explanation: "Вы не можете решать за человека, сходить ему или нет. Но вы обязаны создать условия, чтобы он мог принять решение осознанно."
+            },
+            {
+                q: "Какое радиосообщение является правильным с точки зрения протокола?",
+                options: [
+                    "«Штаб, я на точке, у нас всё плохо, приезжайте срочно!»",
+                    "«Штаб, Точка 2. Участник с номером 145 упал на спуске, без сознания. Нужен врач. Приём»",
+                    "«Срочно! Помогите! Человек упал!»",
+                    "«Штаб, тут участник упал, я не знаю, что делать, помогите»"
+                ],
+                correct: 1,
+                explanation: "Коротко, по делу, с указанием: кто, где, что, какая помощь нужна."
+            },
+            {
+                q: "Что из перечисленного входит в личное снаряжение волонтёра, а что выдаётся на точке?",
+                options: [
+                    "Налобный фонарь — личное, рация — выдаётся",
+                    "Свисток — личное, аптечка — выдаётся",
+                    "Термос — выдаётся, кружка — личное",
+                    "Powerbank — личное, спасательное одеяло — личное"
+                ],
+                correct: 0,
+                explanation: "Рация и групповое снаряжение выдаются организаторами. Налобный фонарь, свисток, кружка, термос, powerbank — личное снаряжение волонтёра."
+            }
+        ];
+
+        function loadData() {
+            try {
+                var raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch(e) {}
+            return { user: null, attempts: [], passed: false, passAttempt: null };
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(testData));
+        }
+
+        function getAttemptNumber() {
+            return testData.attempts.length + 1;
+        }
+
+        function getOrdinal(n) {
+            if (n % 10 === 1 && n % 100 !== 11) return n + "-я";
+            if (n % 10 === 2 && n % 100 !== 12) return n + "-я";
+            if (n % 10 === 3 && n % 100 !== 13) return n + "-я";
+            return n + "-я";
+        }
+
+        function getFullName() {
+            return (userData.lastName + ' ' + userData.firstName).trim();
+        }
+
+        function saveUserData() {
+            var lastName = document.getElementById('lastName').value.trim();
+            var firstName = document.getElementById('firstName').value.trim();
+
+            if (!lastName || !firstName) {
+                alert('Пожалуйста, введите фамилию и имя');
+                return;
+            }
+
+            userData = { lastName: lastName, firstName: firstName };
+            testData.user = userData;
+            saveData();
+
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            renderStartScreen();
+        }
+
+        function renderStartScreen() {
+            var savedUser = testData.user;
+            if (savedUser && savedUser.lastName && savedUser.firstName) {
+                userData = savedUser;
+                document.getElementById('userNameDisplay').textContent = getFullName();
+                document.getElementById('userCard').classList.remove('hidden');
+            } else {
+                document.getElementById('userCard').classList.add('hidden');
+            }
+
+            var attemptNum = getAttemptNumber();
+            var info = document.getElementById('attemptInfo');
+
+            if (testData.passed) {
+                info.innerHTML = '✅ <strong>Тест уже пройден!</strong><br>Успешно сдан с <strong>' + getOrdinal(testData.passAttempt) + '</strong> попытки';
+                info.classList.remove('hidden');
+            } else if (testData.attempts.length > 0) {
+                info.innerHTML = '📝 Это будет ваша <strong>' + getOrdinal(attemptNum) + '</strong> попытка<br>Предыдущих попыток: <strong>' + testData.attempts.length + '</strong>';
+                info.classList.remove('hidden');
+            } else {
+                info.classList.add('hidden');
+            }
+
+            var historyBox = document.getElementById('historyBox');
+            var historyList = document.getElementById('historyList');
+            if (testData.attempts.length > 0) {
+                historyList.innerHTML = testData.attempts.map(function(a, i) {
+                    var passed = a.score >= PASS_SCORE;
+                    var date = new Date(a.date);
+                    var dateStr = date.toLocaleDateString('ru-RU');
+                    var timeStr = date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+                    return '<div class="history-item">' +
+                        '<span>' + getOrdinal(i + 1) + ' попытка — ' + dateStr + ' ' + timeStr + '</span>' +
+                        '<span class="score ' + (passed ? 'pass' : 'fail') + '">' + a.score + '/' + TOTAL_QUESTIONS + ' ' + (passed ? '✅' : '❌') + '</span>' +
+                    '</div>';
+                }).join('');
+                historyBox.classList.remove('hidden');
+            } else {
+                historyBox.classList.add('hidden');
+            }
+        }
+
+        function startTest() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            var badge = document.getElementById('currentAttemptBadge');
+            var attemptNum = getAttemptNumber();
+            badge.textContent = '📝 ' + getOrdinal(attemptNum) + ' попытка';
+            badge.className = testData.passed ? 'attempt-badge ultimate' : 'attempt-badge';
+
+            document.getElementById('quizUserName').textContent = getFullName();
+
+            current = 0;
+            answers = [];
+            showQuestion();
+        }
+
+        function showQuestion() {
+            var q = questions[current];
+            document.getElementById('questionCounter').textContent = 'Вопрос ' + (current + 1) + ' из ' + questions.length;
+            document.getElementById('questionText').innerHTML = q.q.replace(/
+/g, '<br>');
+            document.getElementById('progressFill').style.width = (current / questions.length * 100) + '%';
+            document.getElementById('nextBtn').disabled = true;
+            document.getElementById('nextBtn').textContent = current === questions.length - 1 ? 'Завершить' : 'Далее';
+
+            var container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            q.options.forEach(function(opt, i) {
+                var div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = '<div class="radio"></div><span>' + opt + '</span>';
+                div.addEventListener('click', function() {
+                    selectOption(i);
+                });
+                container.appendChild(div);
+            });
+        }
+
+        function selectOption(index) {
+            var opts = document.querySelectorAll('.option');
+            opts.forEach(function(o, i) {
+                o.classList.toggle('selected', i === index);
+            });
+            document.getElementById('nextBtn').disabled = false;
+            answers[current] = index;
+        }
+
+        function nextQuestion() {
+            if (answers[current] === undefined) return;
+            current++;
+            if (current < questions.length) {
+                showQuestion();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                finishTest();
+            }
+        }
+
+        function finishTest() {
+            var correctCount = 0;
+            questions.forEach(function(q, i) {
+                if (answers[i] === q.correct) correctCount++;
+            });
+
+            var passed = correctCount >= PASS_SCORE;
+            var attemptNum = getAttemptNumber();
+
+            testData.attempts.push({
+                date: new Date().toISOString(),
+                score: correctCount,
+                answers: answers.slice(),
+                user: getFullName()
+            });
+
+            if (passed && !testData.passed) {
+                testData.passed = true;
+                testData.passAttempt = attemptNum;
+            }
+            saveData();
+
+            showResults(correctCount, passed, attemptNum);
+        }
+
+        function showResults(correctCount, passed, attemptNum) {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('active');
+
+            document.getElementById('resultUserName').textContent = getFullName();
+
+            document.getElementById('resultIcon').textContent = passed ? '🎉' : '⚠️';
+            document.getElementById('resultTitle').textContent = passed ? 'Тест пройден!' : 'Тест не пройден';
+            document.getElementById('resultTitle').className = 'result-title ' + (passed ? 'result-pass' : 'result-fail');
+            document.getElementById('resultScore').textContent = correctCount + ' / ' + questions.length;
+            document.getElementById('resultScore').className = 'result-score ' + (passed ? 'result-pass' : 'result-fail');
+            document.getElementById('resultBadge').innerHTML = passed
+                ? '<div class="pass-badge">✅ Проходной балл достигнут (80%)</div>'
+                : '<div class="fail-badge">❌ Необходимо набрать минимум 8 из 10</div>';
+
+            var attemptResult = document.getElementById('attemptResult');
+            if (passed) {
+                if (testData.passAttempt === attemptNum) {
+                    attemptResult.innerHTML = '<span style="color:#ffd54f;">🏆 Пройден с <strong>' + getOrdinal(attemptNum) + '</strong> попытки!</span>';
+                } else {
+                    attemptResult.innerHTML = '<span style="color:#81c784;">✅ Уже был пройден ранее с <strong>' + getOrdinal(testData.passAttempt) + '</strong> попытки</span>';
+                }
+            } else {
+                attemptResult.innerHTML = '<span style="color:#ef9a9a;">📌 Это была <strong>' + getOrdinal(attemptNum) + '</strong> попытка. Попробуйте ещё раз!</span>';
+            }
+
+            var detailsHTML = '';
+            questions.forEach(function(q, i) {
+                var isCorrect = answers[i] === q.correct;
+                detailsHTML += '<div class="detail-item">' +
+                    '<div class="detail-num">' + (i + 1) + '</div>' +
+                    '<div class="detail-text">' +
+                        '<div style="margin-bottom:4px; opacity:0.7;">' + q.q.replace(/
+/g, ' ') + '</div>' +
+                        '<div style="color:' + (isCorrect ? '#81c784' : '#ef9a9a') + ';">' +
+                            (isCorrect ? '✓' : '✗') + ' Ваш ответ: ' + q.options[answers[i]] +
+                            (!isCorrect ? '<br><span style="color:#81c784;">✓ Правильно: ' + q.options[q.correct] + '</span>' : '') +
+                        '</div>' +
+                        (q.explanation ? '<div class="explanation">💡 ' + q.explanation + '</div>' : '') +
+                    '</div>' +
+                    '<div class="detail-status">' + (isCorrect ? '✅' : '❌') + '</div>' +
+                '</div>';
+            });
+            document.getElementById('resultDetails').innerHTML = detailsHTML;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartTest() {
+            document.getElementById('resultScreen').classList.remove('active');
+            document.getElementById('startScreen').classList.remove('hidden');
+            renderStartScreen();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Install hint
+        function showInstallHint() {
+            var hint = document.getElementById('installHint');
+            var text = document.getElementById('installText');
+            var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            var isAndroid = /Android/.test(navigator.userAgent);
+            var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+            if (isStandalone) return;
+
+            hint.style.display = 'block';
+            if (isIOS) {
+                text.innerHTML = 'Нажмите <strong>«Поделиться»</strong> (квадрат со стрелкой) внизу экрана Safari, затем выберите <strong>«На экран «Домой»»</strong>.';
+            } else if (isAndroid) {
+                text.innerHTML = 'Нажмите <strong>«⋮»</strong> (меню) в Chrome, затем выберите <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.';
+            } else {
+                text.innerHTML = 'Нажмите <strong>«⋮»</strong> в меню браузера и выберите <strong>«Установить приложение»</strong> или <strong>«Добавить на главный экран»</strong>.';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('loginBtn').addEventListener('click', saveUserData);
+        document.getElementById('startBtn').addEventListener('click', startTest);
+        document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+        document.getElementById('restartBtn').addEventListener('click', restartTest);
+
+        document.getElementById('lastName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') saveUserData();
+        });
+        document.getElementById('firstName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') saveUserData();
+        });
+
+        // Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').catch(function(err) {
+                console.log('SW registration failed:', err);
+            });
+        }
+
+        // Init
+        if (testData.user && testData.user.lastName && testData.user.firstName) {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            renderStartScreen();
+        } else {
+            showInstallHint();
+        }
+    </script>
+</body>
+</html>
